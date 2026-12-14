@@ -120,6 +120,26 @@ The repository also includes analytical notebooks:
 
 NOVA is an ongoing personal development project focused on exploring AI-assisted analytics, natural language querying, and automated data analysis workflows.
 
+
+## Application Screenshots
+
+### 1. NOVA Main Interface
+
+![NOVA Main Interface](screenshots/01-nova-home.png)
+
+### 2. SQL Analytics
+
+![SQL Analytics](screenshots/02-sql-analytics.png)
+
+### 3. Additional Analysis
+
+![Additional Analysis](screenshots/03-additional-analysis.png)
+
+### 4. Data Visualization
+
+![Data Visualization](screenshots/04-data-visualization.png)
+
+
 ## Author
 
 **Rama Harris Egatama**
