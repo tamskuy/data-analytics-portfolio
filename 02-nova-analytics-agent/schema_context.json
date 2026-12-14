@@ -1,0 +1,558 @@
+{
+    "category_translation": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "product_category_name",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "product_category_name_english",
+                "data_type": "nvarchar"
+            }
+        ],
+        "description": "Terjemahan nama kategori produk ke bahasa Inggris."
+    },
+    "customers": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "customer_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_unique_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_zip_code_prefix",
+                "data_type": "int"
+            },
+            {
+                "name": "customer_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "customer_state",
+                "data_type": "char"
+            }
+        ],
+        "description": "Data pelanggan dan lokasi geografis pelanggan."
+    },
+    "geolocation": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "geolocation_id",
+                "data_type": "bigint"
+            },
+            {
+                "name": "geolocation_zip_code_prefix",
+                "data_type": "int"
+            },
+            {
+                "name": "geolocation_lat",
+                "data_type": "float"
+            },
+            {
+                "name": "geolocation_lng",
+                "data_type": "float"
+            },
+            {
+                "name": "geolocation_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "geolocation_state",
+                "data_type": "char"
+            }
+        ],
+        "description": "Data koordinat geografis berdasarkan kode pos."
+    },
+    "order_items": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_item_id",
+                "data_type": "int"
+            },
+            {
+                "name": "product_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "seller_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "shipping_limit_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "price",
+                "data_type": "decimal"
+            },
+            {
+                "name": "freight_value",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "Detail produk, kuantitas, harga, dan ongkos kirim per pesanan."
+    },
+    "order_payments": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "payment_sequential",
+                "data_type": "int"
+            },
+            {
+                "name": "payment_type",
+                "data_type": "varchar"
+            },
+            {
+                "name": "payment_installments",
+                "data_type": "int"
+            },
+            {
+                "name": "payment_value",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "Data pembayaran dan metode pembayaran pesanan."
+    },
+    "order_reviews": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "review_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "review_score",
+                "data_type": "int"
+            },
+            {
+                "name": "review_comment_title",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "review_comment_message",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "review_creation_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "review_answer_timestamp",
+                "data_type": "datetime2"
+            }
+        ],
+        "description": "Data penilaian dan komentar pelanggan."
+    },
+    "orders": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_status",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_purchase_timestamp",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_approved_at",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_delivered_carrier_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_delivered_customer_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_estimated_delivery_date",
+                "data_type": "datetime2"
+            }
+        ],
+        "description": "Data utama transaksi pesanan dan status pengiriman."
+    },
+    "products": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "product_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "product_category_name",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "product_name_lenght",
+                "data_type": "float"
+            },
+            {
+                "name": "product_description_lenght",
+                "data_type": "float"
+            },
+            {
+                "name": "product_photos_qty",
+                "data_type": "float"
+            },
+            {
+                "name": "product_weight_g",
+                "data_type": "float"
+            },
+            {
+                "name": "product_length_cm",
+                "data_type": "float"
+            },
+            {
+                "name": "product_height_cm",
+                "data_type": "float"
+            },
+            {
+                "name": "product_width_cm",
+                "data_type": "float"
+            }
+        ],
+        "description": "Informasi produk dan kategori produk."
+    },
+    "sellers": {
+        "object_type": "table",
+        "columns": [
+            {
+                "name": "seller_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "seller_zip_code_prefix",
+                "data_type": "int"
+            },
+            {
+                "name": "seller_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "seller_state",
+                "data_type": "char"
+            }
+        ],
+        "description": "Data penjual dan lokasi penjual."
+    },
+    "vw_delivery_performance": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_status",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_purchase_timestamp",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_delivered_customer_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_estimated_delivery_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "actual_delivery_days",
+                "data_type": "int"
+            },
+            {
+                "name": "estimated_delivery_days",
+                "data_type": "int"
+            },
+            {
+                "name": "delivery_delay_days",
+                "data_type": "int"
+            },
+            {
+                "name": "delivery_status",
+                "data_type": "varchar"
+            }
+        ],
+        "description": "View performa waktu pengiriman dan keterlambatan."
+    },
+    "vw_monthly_sales": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "sales_year",
+                "data_type": "int"
+            },
+            {
+                "name": "sales_month",
+                "data_type": "int"
+            },
+            {
+                "name": "total_orders",
+                "data_type": "int"
+            },
+            {
+                "name": "total_items",
+                "data_type": "int"
+            },
+            {
+                "name": "total_product_revenue",
+                "data_type": "decimal"
+            },
+            {
+                "name": "total_freight",
+                "data_type": "decimal"
+            },
+            {
+                "name": "total_item_value",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "View ringkasan penjualan berdasarkan tahun dan bulan."
+    },
+    "vw_order_item_detail": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "customer_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "customer_state",
+                "data_type": "char"
+            },
+            {
+                "name": "order_status",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_purchase_timestamp",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_delivered_customer_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_estimated_delivery_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "order_item_id",
+                "data_type": "int"
+            },
+            {
+                "name": "product_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "product_category_name",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "product_category_name_english",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "seller_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "seller_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "seller_state",
+                "data_type": "char"
+            },
+            {
+                "name": "price",
+                "data_type": "decimal"
+            },
+            {
+                "name": "freight_value",
+                "data_type": "decimal"
+            },
+            {
+                "name": "total_item_value",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "View detail pesanan yang menggabungkan pelanggan, produk, penjual, dan nilai item."
+    },
+    "vw_order_payment_summary": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "payment_count",
+                "data_type": "int"
+            },
+            {
+                "name": "total_payment",
+                "data_type": "decimal"
+            },
+            {
+                "name": "avg_installments",
+                "data_type": "float"
+            },
+            {
+                "name": "payment_methods",
+                "data_type": "varchar"
+            }
+        ],
+        "description": "View ringkasan jumlah dan total pembayaran per pesanan."
+    },
+    "vw_product_performance": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "product_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "product_category_name",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "product_category_name_english",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "total_items_sold",
+                "data_type": "int"
+            },
+            {
+                "name": "total_orders",
+                "data_type": "int"
+            },
+            {
+                "name": "total_revenue",
+                "data_type": "decimal"
+            },
+            {
+                "name": "avg_selling_price",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "View performa penjualan berdasarkan produk."
+    },
+    "vw_review_performance": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "review_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "order_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "review_score",
+                "data_type": "int"
+            },
+            {
+                "name": "review_comment_title",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "review_comment_message",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "review_creation_date",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "review_answer_timestamp",
+                "data_type": "datetime2"
+            },
+            {
+                "name": "review_sentiment_category",
+                "data_type": "varchar"
+            }
+        ],
+        "description": "View analisis penilaian pelanggan berdasarkan skor review."
+    },
+    "vw_seller_performance": {
+        "object_type": "view",
+        "columns": [
+            {
+                "name": "seller_id",
+                "data_type": "varchar"
+            },
+            {
+                "name": "seller_city",
+                "data_type": "nvarchar"
+            },
+            {
+                "name": "seller_state",
+                "data_type": "char"
+            },
+            {
+                "name": "total_orders",
+                "data_type": "int"
+            },
+            {
+                "name": "total_items_sold",
+                "data_type": "int"
+            },
+            {
+                "name": "total_revenue",
+                "data_type": "decimal"
+            },
+            {
+                "name": "avg_freight_value",
+                "data_type": "decimal"
+            }
+        ],
+        "description": "View performa penjualan berdasarkan seller."
+    }
+}

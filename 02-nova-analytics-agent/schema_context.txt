@@ -1,0 +1,179 @@
+
+TABLE: category_translation
+Description: Terjemahan nama kategori produk ke bahasa Inggris.
+Columns:
+  - product_category_name (nvarchar)
+  - product_category_name_english (nvarchar)
+
+TABLE: customers
+Description: Data pelanggan dan lokasi geografis pelanggan.
+Columns:
+  - customer_id (varchar)
+  - customer_unique_id (varchar)
+  - customer_zip_code_prefix (int)
+  - customer_city (nvarchar)
+  - customer_state (char)
+
+TABLE: geolocation
+Description: Data koordinat geografis berdasarkan kode pos.
+Columns:
+  - geolocation_id (bigint)
+  - geolocation_zip_code_prefix (int)
+  - geolocation_lat (float)
+  - geolocation_lng (float)
+  - geolocation_city (nvarchar)
+  - geolocation_state (char)
+
+TABLE: order_items
+Description: Detail produk, kuantitas, harga, dan ongkos kirim per pesanan.
+Columns:
+  - order_id (varchar)
+  - order_item_id (int)
+  - product_id (varchar)
+  - seller_id (varchar)
+  - shipping_limit_date (datetime2)
+  - price (decimal)
+  - freight_value (decimal)
+
+TABLE: order_payments
+Description: Data pembayaran dan metode pembayaran pesanan.
+Columns:
+  - order_id (varchar)
+  - payment_sequential (int)
+  - payment_type (varchar)
+  - payment_installments (int)
+  - payment_value (decimal)
+
+TABLE: order_reviews
+Description: Data penilaian dan komentar pelanggan.
+Columns:
+  - review_id (varchar)
+  - order_id (varchar)
+  - review_score (int)
+  - review_comment_title (nvarchar)
+  - review_comment_message (nvarchar)
+  - review_creation_date (datetime2)
+  - review_answer_timestamp (datetime2)
+
+TABLE: orders
+Description: Data utama transaksi pesanan dan status pengiriman.
+Columns:
+  - order_id (varchar)
+  - customer_id (varchar)
+  - order_status (varchar)
+  - order_purchase_timestamp (datetime2)
+  - order_approved_at (datetime2)
+  - order_delivered_carrier_date (datetime2)
+  - order_delivered_customer_date (datetime2)
+  - order_estimated_delivery_date (datetime2)
+
+TABLE: products
+Description: Informasi produk dan kategori produk.
+Columns:
+  - product_id (varchar)
+  - product_category_name (nvarchar)
+  - product_name_lenght (float)
+  - product_description_lenght (float)
+  - product_photos_qty (float)
+  - product_weight_g (float)
+  - product_length_cm (float)
+  - product_height_cm (float)
+  - product_width_cm (float)
+
+TABLE: sellers
+Description: Data penjual dan lokasi penjual.
+Columns:
+  - seller_id (varchar)
+  - seller_zip_code_prefix (int)
+  - seller_city (nvarchar)
+  - seller_state (char)
+
+VIEW: vw_delivery_performance
+Description: View performa waktu pengiriman dan keterlambatan.
+Columns:
+  - order_id (varchar)
+  - customer_id (varchar)
+  - order_status (varchar)
+  - order_purchase_timestamp (datetime2)
+  - order_delivered_customer_date (datetime2)
+  - order_estimated_delivery_date (datetime2)
+  - actual_delivery_days (int)
+  - estimated_delivery_days (int)
+  - delivery_delay_days (int)
+  - delivery_status (varchar)
+
+VIEW: vw_monthly_sales
+Description: View ringkasan penjualan berdasarkan tahun dan bulan.
+Columns:
+  - sales_year (int)
+  - sales_month (int)
+  - total_orders (int)
+  - total_items (int)
+  - total_product_revenue (decimal)
+  - total_freight (decimal)
+  - total_item_value (decimal)
+
+VIEW: vw_order_item_detail
+Description: View detail pesanan yang menggabungkan pelanggan, produk, penjual, dan nilai item.
+Columns:
+  - order_id (varchar)
+  - customer_id (varchar)
+  - customer_city (nvarchar)
+  - customer_state (char)
+  - order_status (varchar)
+  - order_purchase_timestamp (datetime2)
+  - order_delivered_customer_date (datetime2)
+  - order_estimated_delivery_date (datetime2)
+  - order_item_id (int)
+  - product_id (varchar)
+  - product_category_name (nvarchar)
+  - product_category_name_english (nvarchar)
+  - seller_id (varchar)
+  - seller_city (nvarchar)
+  - seller_state (char)
+  - price (decimal)
+  - freight_value (decimal)
+  - total_item_value (decimal)
+
+VIEW: vw_order_payment_summary
+Description: View ringkasan jumlah dan total pembayaran per pesanan.
+Columns:
+  - order_id (varchar)
+  - payment_count (int)
+  - total_payment (decimal)
+  - avg_installments (float)
+  - payment_methods (varchar)
+
+VIEW: vw_product_performance
+Description: View performa penjualan berdasarkan produk.
+Columns:
+  - product_id (varchar)
+  - product_category_name (nvarchar)
+  - product_category_name_english (nvarchar)
+  - total_items_sold (int)
+  - total_orders (int)
+  - total_revenue (decimal)
+  - avg_selling_price (decimal)
+
+VIEW: vw_review_performance
+Description: View analisis penilaian pelanggan berdasarkan skor review.
+Columns:
+  - review_id (varchar)
+  - order_id (varchar)
+  - review_score (int)
+  - review_comment_title (nvarchar)
+  - review_comment_message (nvarchar)
+  - review_creation_date (datetime2)
+  - review_answer_timestamp (datetime2)
+  - review_sentiment_category (varchar)
+
+VIEW: vw_seller_performance
+Description: View performa penjualan berdasarkan seller.
+Columns:
+  - seller_id (varchar)
+  - seller_city (nvarchar)
+  - seller_state (char)
+  - total_orders (int)
+  - total_items_sold (int)
+  - total_revenue (decimal)
+  - avg_freight_value (decimal)

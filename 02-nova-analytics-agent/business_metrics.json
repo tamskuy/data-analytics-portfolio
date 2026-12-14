@@ -1,0 +1,69 @@
+{
+    "total_product_revenue": {
+        "description": "Total pendapatan dari penjualan produk, tidak termasuk ongkos kirim.",
+        "source": "vw_order_item_detail",
+        "formula": "SUM(price)",
+        "unit": "currency",
+        "aggregation": "SUM",
+        "notes": "Gunakan price, bukan payment_value."
+    },
+    "total_freight": {
+        "description": "Total biaya pengiriman dari seluruh item pesanan.",
+        "source": "vw_order_item_detail",
+        "formula": "SUM(freight_value)",
+        "unit": "currency",
+        "aggregation": "SUM"
+    },
+    "total_item_value": {
+        "description": "Total nilai produk ditambah biaya pengiriman.",
+        "source": "vw_order_item_detail",
+        "formula": "SUM(total_item_value)",
+        "unit": "currency",
+        "aggregation": "SUM"
+    },
+    "total_orders": {
+        "description": "Jumlah pesanan unik.",
+        "source": "vw_order_item_detail",
+        "formula": "COUNT(DISTINCT order_id)",
+        "unit": "orders",
+        "aggregation": "COUNT DISTINCT"
+    },
+    "total_items_sold": {
+        "description": "Jumlah baris item pesanan yang terjual.",
+        "source": "vw_order_item_detail",
+        "formula": "COUNT(order_item_id)",
+        "unit": "items",
+        "aggregation": "COUNT"
+    },
+    "average_order_value": {
+        "description": "Rata-rata pendapatan produk per pesanan unik.",
+        "source": "vw_order_item_detail",
+        "formula": "SUM(price) / COUNT(DISTINCT order_id)",
+        "unit": "currency per order",
+        "aggregation": "CALCULATED",
+        "notes": "Nilai ini tidak termasuk ongkos kirim."
+    },
+    "average_review_score": {
+        "description": "Rata-rata skor penilaian pelanggan.",
+        "source": "vw_review_performance",
+        "formula": "AVG(review_score)",
+        "unit": "score",
+        "aggregation": "AVG"
+    },
+    "on_time_delivery_rate": {
+        "description": "Persentase pesanan terkirim tepat waktu atau lebih cepat.",
+        "source": "vw_delivery_performance",
+        "formula": "COUNT(delivery_status = 'On Time') / COUNT(pesanan yang sudah terkirim) * 100",
+        "unit": "percentage",
+        "aggregation": "CALCULATED",
+        "notes": "Hanya menghitung pesanan yang sudah terkirim."
+    },
+    "average_delivery_days": {
+        "description": "Rata-rata waktu aktual pengiriman dalam hari.",
+        "source": "vw_delivery_performance",
+        "formula": "AVG(actual_delivery_days)",
+        "unit": "days",
+        "aggregation": "AVG",
+        "notes": "Abaikan nilai NULL."
+    }
+}

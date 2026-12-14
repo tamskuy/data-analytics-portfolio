@@ -1,0 +1,70 @@
+{
+    "relationships": [
+        {
+            "from_table": "orders",
+            "from_column": "customer_id",
+            "to_table": "customers",
+            "to_column": "customer_id",
+            "relationship": "many-to-one",
+            "description": "Setiap pesanan dimiliki oleh satu customer."
+        },
+        {
+            "from_table": "order_items",
+            "from_column": "order_id",
+            "to_table": "orders",
+            "to_column": "order_id",
+            "relationship": "many-to-one",
+            "description": "Satu pesanan dapat memiliki banyak item."
+        },
+        {
+            "from_table": "order_items",
+            "from_column": "product_id",
+            "to_table": "products",
+            "to_column": "product_id",
+            "relationship": "many-to-one",
+            "description": "Setiap item mengacu pada satu produk."
+        },
+        {
+            "from_table": "order_items",
+            "from_column": "seller_id",
+            "to_table": "sellers",
+            "to_column": "seller_id",
+            "relationship": "many-to-one",
+            "description": "Setiap item memiliki seller."
+        },
+        {
+            "from_table": "order_payments",
+            "from_column": "order_id",
+            "to_table": "orders",
+            "to_column": "order_id",
+            "relationship": "many-to-one",
+            "description": "Satu pesanan dapat memiliki beberapa pembayaran."
+        },
+        {
+            "from_table": "order_reviews",
+            "from_column": "order_id",
+            "to_table": "orders",
+            "to_column": "order_id",
+            "relationship": "many-to-one",
+            "description": "Satu pesanan dapat memiliki review."
+        },
+        {
+            "from_table": "products",
+            "from_column": "product_category_name",
+            "to_table": "category_translation",
+            "to_column": "product_category_name",
+            "relationship": "many-to-one",
+            "description": "Kategori produk dapat diterjemahkan ke bahasa Inggris."
+        }
+    ],
+    "join_rules": [
+        "Gunakan order_id untuk menghubungkan tabel transaksi.",
+        "Hindari JOIN langsung order_items dengan order_payments sebelum agregasi karena dapat menggandakan nilai transaksi.",
+        "Agregasikan data pembayaran per order_id sebelum menggabungkannya dengan detail item.",
+        "Untuk analisis penjualan, prioritaskan vw_order_item_detail.",
+        "Untuk analisis pembayaran, prioritaskan vw_order_payment_summary.",
+        "Untuk analisis pengiriman, prioritaskan vw_delivery_performance.",
+        "Untuk analisis review, prioritaskan vw_review_performance.",
+        "Untuk analisis bulanan, prioritaskan vw_monthly_sales."
+    ]
+}

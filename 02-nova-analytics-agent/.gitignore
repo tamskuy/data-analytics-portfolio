@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.toml
+
+# Local databases and data
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.mdf
+*.ldf
+*.csv
+*.xlsx
+*.xls
+
+# Logs and temporary files
+*.log
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

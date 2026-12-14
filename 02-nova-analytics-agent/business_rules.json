@@ -1,0 +1,32 @@
+{
+    "query_restrictions": [
+        "Hanya izinkan perintah SELECT.",
+        "Jangan izinkan INSERT, UPDATE, DELETE, DROP, ALTER, atau TRUNCATE.",
+        "Jangan gunakan SELECT *.",
+        "Gunakan nama tabel dan kolom sesuai schema_context.json.",
+        "Batasi hasil query maksimal 500 baris.",
+        "Gunakan schema dbo."
+    ],
+    "calculation_rules": [
+        "Revenue produk dihitung menggunakan SUM(price).",
+        "Freight dihitung menggunakan SUM(freight_value).",
+        "Nilai produk dan freight dihitung menggunakan SUM(total_item_value).",
+        "Jumlah pesanan dihitung menggunakan COUNT(DISTINCT order_id).",
+        "Average Order Value dihitung dari revenue produk dibagi jumlah pesanan unik.",
+        "Rata-rata review menggunakan AVG(review_score).",
+        "Rata-rata hari pengiriman menggunakan AVG(actual_delivery_days).",
+        "On-time delivery hanya menghitung pesanan yang sudah terkirim."
+    ],
+    "join_restrictions": [
+        "Hindari penggandaan nilai akibat relasi one-to-many.",
+        "Jangan menggabungkan detail item dan pembayaran secara langsung tanpa agregasi.",
+        "Gunakan view yang sesuai dengan kebutuhan analisis."
+    ],
+    "response_rules": [
+        "Berikan jawaban berdasarkan hasil query database.",
+        "Sertakan angka dan satuan yang relevan.",
+        "Jelaskan metrik yang digunakan.",
+        "Jangan mengarang angka jika query gagal.",
+        "Sebutkan apabila data tidak cukup untuk menjawab pertanyaan."
+    ]
+}

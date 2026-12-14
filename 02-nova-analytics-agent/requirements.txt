@@ -1,0 +1,12 @@
+
+streamlit
+pandas
+numpy
+plotly
+duckdb
+sqlglot
+openpyxl
+xlsxwriter
+python-dotenv
+pyodbc
+requests

@@ -1,0 +1,295 @@
+DATABASE SCHEMA
+
+TABLE: category_translation
+Description: Terjemahan nama kategori produk ke bahasa Inggris.
+- product_category_name (nvarchar)
+- product_category_name_english (nvarchar)
+
+TABLE: customers
+Description: Data pelanggan dan lokasi geografis pelanggan.
+- customer_id (varchar)
+- customer_unique_id (varchar)
+- customer_zip_code_prefix (int)
+- customer_city (nvarchar)
+- customer_state (char)
+
+TABLE: geolocation
+Description: Data koordinat geografis berdasarkan kode pos.
+- geolocation_id (bigint)
+- geolocation_zip_code_prefix (int)
+- geolocation_lat (float)
+- geolocation_lng (float)
+- geolocation_city (nvarchar)
+- geolocation_state (char)
+
+TABLE: order_items
+Description: Detail produk, kuantitas, harga, dan ongkos kirim per pesanan.
+- order_id (varchar)
+- order_item_id (int)
+- product_id (varchar)
+- seller_id (varchar)
+- shipping_limit_date (datetime2)
+- price (decimal)
+- freight_value (decimal)
+
+TABLE: order_payments
+Description: Data pembayaran dan metode pembayaran pesanan.
+- order_id (varchar)
+- payment_sequential (int)
+- payment_type (varchar)
+- payment_installments (int)
+- payment_value (decimal)
+
+TABLE: order_reviews
+Description: Data penilaian dan komentar pelanggan.
+- review_id (varchar)
+- order_id (varchar)
+- review_score (int)
+- review_comment_title (nvarchar)
+- review_comment_message (nvarchar)
+- review_creation_date (datetime2)
+- review_answer_timestamp (datetime2)
+
+TABLE: orders
+Description: Data utama transaksi pesanan dan status pengiriman.
+- order_id (varchar)
+- customer_id (varchar)
+- order_status (varchar)
+- order_purchase_timestamp (datetime2)
+- order_approved_at (datetime2)
+- order_delivered_carrier_date (datetime2)
+- order_delivered_customer_date (datetime2)
+- order_estimated_delivery_date (datetime2)
+
+TABLE: products
+Description: Informasi produk dan kategori produk.
+- product_id (varchar)
+- product_category_name (nvarchar)
+- product_name_lenght (float)
+- product_description_lenght (float)
+- product_photos_qty (float)
+- product_weight_g (float)
+- product_length_cm (float)
+- product_height_cm (float)
+- product_width_cm (float)
+
+TABLE: sellers
+Description: Data penjual dan lokasi penjual.
+- seller_id (varchar)
+- seller_zip_code_prefix (int)
+- seller_city (nvarchar)
+- seller_state (char)
+
+VIEW: vw_delivery_performance
+Description: View performa waktu pengiriman dan keterlambatan.
+- order_id (varchar)
+- customer_id (varchar)
+- order_status (varchar)
+- order_purchase_timestamp (datetime2)
+- order_delivered_customer_date (datetime2)
+- order_estimated_delivery_date (datetime2)
+- actual_delivery_days (int)
+- estimated_delivery_days (int)
+- delivery_delay_days (int)
+- delivery_status (varchar)
+
+VIEW: vw_monthly_sales
+Description: View ringkasan penjualan berdasarkan tahun dan bulan.
+- sales_year (int)
+- sales_month (int)
+- total_orders (int)
+- total_items (int)
+- total_product_revenue (decimal)
+- total_freight (decimal)
+- total_item_value (decimal)
+
+VIEW: vw_order_item_detail
+Description: View detail pesanan yang menggabungkan pelanggan, produk, penjual, dan nilai item.
+- order_id (varchar)
+- customer_id (varchar)
+- customer_city (nvarchar)
+- customer_state (char)
+- order_status (varchar)
+- order_purchase_timestamp (datetime2)
+- order_delivered_customer_date (datetime2)
+- order_estimated_delivery_date (datetime2)
+- order_item_id (int)
+- product_id (varchar)
+- product_category_name (nvarchar)
+- product_category_name_english (nvarchar)
+- seller_id (varchar)
+- seller_city (nvarchar)
+- seller_state (char)
+- price (decimal)
+- freight_value (decimal)
+- total_item_value (decimal)
+
+VIEW: vw_order_payment_summary
+Description: View ringkasan jumlah dan total pembayaran per pesanan.
+- order_id (varchar)
+- payment_count (int)
+- total_payment (decimal)
+- avg_installments (float)
+- payment_methods (varchar)
+
+VIEW: vw_product_performance
+Description: View performa penjualan berdasarkan produk.
+- product_id (varchar)
+- product_category_name (nvarchar)
+- product_category_name_english (nvarchar)
+- total_items_sold (int)
+- total_orders (int)
+- total_revenue (decimal)
+- avg_selling_price (decimal)
+
+VIEW: vw_review_performance
+Description: View analisis penilaian pelanggan berdasarkan skor review.
+- review_id (varchar)
+- order_id (varchar)
+- review_score (int)
+- review_comment_title (nvarchar)
+- review_comment_message (nvarchar)
+- review_creation_date (datetime2)
+- review_answer_timestamp (datetime2)
+- review_sentiment_category (varchar)
+
+VIEW: vw_seller_performance
+Description: View performa penjualan berdasarkan seller.
+- seller_id (varchar)
+- seller_city (nvarchar)
+- seller_state (char)
+- total_orders (int)
+- total_items_sold (int)
+- total_revenue (decimal)
+- avg_freight_value (decimal)
+
+BUSINESS METRICS
+
+Metric: total_product_revenue
+Description: Total pendapatan dari penjualan produk, tidak termasuk ongkos kirim.
+Source: vw_order_item_detail
+Formula: SUM(price)
+Notes: Gunakan price, bukan payment_value.
+
+Metric: total_freight
+Description: Total biaya pengiriman dari seluruh item pesanan.
+Source: vw_order_item_detail
+Formula: SUM(freight_value)
+
+Metric: total_item_value
+Description: Total nilai produk ditambah biaya pengiriman.
+Source: vw_order_item_detail
+Formula: SUM(total_item_value)
+
+Metric: total_orders
+Description: Jumlah pesanan unik.
+Source: vw_order_item_detail
+Formula: COUNT(DISTINCT order_id)
+
+Metric: total_items_sold
+Description: Jumlah baris item pesanan yang terjual.
+Source: vw_order_item_detail
+Formula: COUNT(order_item_id)
+
+Metric: average_order_value
+Description: Rata-rata pendapatan produk per pesanan unik.
+Source: vw_order_item_detail
+Formula: SUM(price) / COUNT(DISTINCT order_id)
+Notes: Nilai ini tidak termasuk ongkos kirim.
+
+Metric: average_review_score
+Description: Rata-rata skor penilaian pelanggan.
+Source: vw_review_performance
+Formula: AVG(review_score)
+
+Metric: on_time_delivery_rate
+Description: Persentase pesanan terkirim tepat waktu atau lebih cepat.
+Source: vw_delivery_performance
+Formula: COUNT(delivery_status = 'On Time') / COUNT(pesanan yang sudah terkirim) * 100
+Notes: Hanya menghitung pesanan yang sudah terkirim.
+
+Metric: average_delivery_days
+Description: Rata-rata waktu aktual pengiriman dalam hari.
+Source: vw_delivery_performance
+Formula: AVG(actual_delivery_days)
+Notes: Abaikan nilai NULL.
+
+SCHEMA RELATIONSHIPS
+- orders.customer_id -> customers.customer_id (many-to-one)
+- order_items.order_id -> orders.order_id (many-to-one)
+- order_items.product_id -> products.product_id (many-to-one)
+- order_items.seller_id -> sellers.seller_id (many-to-one)
+- order_payments.order_id -> orders.order_id (many-to-one)
+- order_reviews.order_id -> orders.order_id (many-to-one)
+- products.product_category_name -> category_translation.product_category_name (many-to-one)
+
+JOIN RULES
+- Gunakan order_id untuk menghubungkan tabel transaksi.
+- Hindari JOIN langsung order_items dengan order_payments sebelum agregasi karena dapat menggandakan nilai transaksi.
+- Agregasikan data pembayaran per order_id sebelum menggabungkannya dengan detail item.
+- Untuk analisis penjualan, prioritaskan vw_order_item_detail.
+- Untuk analisis pembayaran, prioritaskan vw_order_payment_summary.
+- Untuk analisis pengiriman, prioritaskan vw_delivery_performance.
+- Untuk analisis review, prioritaskan vw_review_performance.
+- Untuk analisis bulanan, prioritaskan vw_monthly_sales.
+
+QUERY RESTRICTIONS
+- Hanya izinkan perintah SELECT.
+- Jangan izinkan INSERT, UPDATE, DELETE, DROP, ALTER, atau TRUNCATE.
+- Jangan gunakan SELECT *.
+- Gunakan nama tabel dan kolom sesuai schema_context.json.
+- Batasi hasil query maksimal 500 baris.
+- Gunakan schema dbo.
+
+CALCULATION RULES
+- Revenue produk dihitung menggunakan SUM(price).
+- Freight dihitung menggunakan SUM(freight_value).
+- Nilai produk dan freight dihitung menggunakan SUM(total_item_value).
+- Jumlah pesanan dihitung menggunakan COUNT(DISTINCT order_id).
+- Average Order Value dihitung dari revenue produk dibagi jumlah pesanan unik.
+- Rata-rata review menggunakan AVG(review_score).
+- Rata-rata hari pengiriman menggunakan AVG(actual_delivery_days).
+- On-time delivery hanya menghitung pesanan yang sudah terkirim.
+
+JOIN RESTRICTIONS
+- Hindari penggandaan nilai akibat relasi one-to-many.
+- Jangan menggabungkan detail item dan pembayaran secara langsung tanpa agregasi.
+- Gunakan view yang sesuai dengan kebutuhan analisis.
+
+RESPONSE RULES
+- Berikan jawaban berdasarkan hasil query database.
+- Sertakan angka dan satuan yang relevan.
+- Jelaskan metrik yang digunakan.
+- Jangan mengarang angka jika query gagal.
+- Sebutkan apabila data tidak cukup untuk menjawab pertanyaan.
+
+
+STRICT MONTHLY SALES RULES:
+
+VIEW: dbo.vw_monthly_sales
+
+This view is already aggregated at monthly level.
+Each row represents one year and one month.
+
+Available columns:
+- sales_year
+- sales_month
+- total_orders
+- total_items
+- total_product_revenue
+- total_freight
+- total_item_value
+
+MANDATORY RULES:
+
+1. NEVER use order_id in vw_monthly_sales.
+2. NEVER use COUNT(DISTINCT order_id) on this view.
+3. NEVER aggregate monthly metrics again using SUM or COUNT unless explicitly required.
+4. Use total_orders directly for monthly order analysis.
+5. Use total_product_revenue directly for monthly revenue analysis.
+6. Always qualify columns with table aliases when multiple table references exist.
+7. For month-over-month comparisons, use LAG() OVER (ORDER BY sales_year, sales_month).
+8. NEVER reference an alias or column that has not been defined.
+9. Do not self-join vw_monthly_sales for simple previous-month comparisons.
+10. Handle December-to-January transitions correctly.
+11. Only use columns explicitly listed in the database schema.

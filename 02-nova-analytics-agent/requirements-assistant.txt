@@ -1,0 +1,10 @@
+streamlit
+pandas
+plotly
+requests
+duckdb
+sqlglot
+sqlalchemy
+pyodbc
+openpyxl
+xlrd
