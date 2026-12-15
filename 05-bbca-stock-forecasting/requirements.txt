@@ -1,0 +1,8 @@
+yfinance
+curl_cffi
+pandas
+numpy
+matplotlib
+scikit-learn
+tensorflow
+jupyter
